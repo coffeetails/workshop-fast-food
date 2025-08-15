@@ -1,33 +1,59 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useEffect, useState } from 'react'
+
+import Orderinfo from "./Components/OrderInfo"
+import Menu from "./Components/Menu"
+
+type MenuItem = {
+  img: string;
+  title: string;
+  desc: string;
+  price: number;
+};
+type OrderItem = {
+  title: string;
+  price: number;
+  quantity: number;
+};
 
 function App() {
-  const [count, setCount] = useState(0)
+const [menu, setMenu] = useState<MenuItem[]>([]);
+const [order, setOrder] = useState<OrderItem[]>([]);
+const [darkTheme, setDarkTheme] = useState<boolean>(true);
+  
+  useEffect(() => {
+    setMenu([
+      { img: "/crunchburger.png", title: "Nook's Mega Crunch Burger", desc: "Double patty burger with pineapple glaze, melted island cheese, and a bell-shaped sesame bun.", price: 90 },
+      { img: "/chickentenders.png", title: "Tom Nook's Bell-Battered Chicken Tenders", desc: "Crispy chicken tenders with a tangy bell sauce for dipping.", price: 80 },
+      { img: "/goldenfries.png", title: "Isabelle's Golden Fries", desc: "Crispy shoestring fries with sea-salt and a citrus-ketchup dip.", price: 50 },
+      { img: "/starpizza.png", title: "Celeste's Star Pizza Slice", desc: "New York–style pepperoni slice with star-shaped pepper and melty cheese.", price: 70 },
+      { img: "/milkshake.png", title: "K.K. Slider Milkshake", desc: "Vanilla milkshake with berry swirl and a musical straw.", price: 50 },
+    ]);
+  }, []);
+
+  function switchTheme() {
+    setDarkTheme(!darkTheme);
+    const htmlElem = document.documentElement;
+    
+    if (darkTheme) {
+      htmlElem.setAttribute("data-bs-theme", "dark");
+
+    } else {
+      htmlElem.setAttribute("data-bs-theme", "light");
+    }
+    
+    
+  }
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <header>
+        <button onClick={() => switchTheme()} className="btn">{darkTheme ? "🌙" : "☀️"}</button>
+        <h1 className="text-center">Fast Food Menu</h1>
+      </header>
+      
+      <Menu menu={menu} order={order} setOrder={setOrder} />
+
+      <Orderinfo order={order} setOrder={setOrder} />
     </>
   )
 }
